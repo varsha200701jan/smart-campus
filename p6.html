@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1c1c1c;
+      color: #ffcc00;
+      padding: 20px;
+      text-align: center;
+    }
+    .problem-card {
+      background-color: #1c1c1c;
+      color: #ffffff;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 700px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .problem-card h2 {
+      margin-top: 0;
+      color: #ffcc00;
+    }
+    .chat-section {
+      max-width: 700px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .chat-messages {
+      min-height: 150px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+    .chat-input {
+      display: flex;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px 0 0 10px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+    .chat-input button {
+      padding: 10px 20px;
+      background: #1c1c1c;
+      color: #fff;
+      border: none;
+      border-radius: 0 10px 10px 0;
+      cursor: pointer;
+    }
+    .chat-input button:hover {
+      background: #444;
+    }
+    .user-msg {
+      text-align: right;
+      color: blue;
+      margin-bottom: 5px;
+    }
+    .bot-msg {
+      text-align: left;
+      color: green;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Campus Assistant</h1>
+  </header>
+
+  <div class="problem-card">
+    <h2>Problem 1: Smart Campus Assistant</h2>
+    <p>
+      A smart campus consists of several buildings on the premises of an educational institution and is equipped with sensors, data storage, 
+      data analytics, artificial intelligence (AI) and other smart technologies.
+    </p>
+  </div>
+
+  <div class="chat-section">
+    <h3>Ask the Smart Campus Assistant</h3>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your question...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const userInput = document.getElementById('userInput');
+      const chatMessages = document.getElementById('chatMessages');
+      const userText = userInput.value.trim();
+      if (userText === '') return;
+
+      // Show user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'user-msg';
+      userMsg.textContent = 'You: ' + userText;
+      chatMessages.appendChild(userMsg);
+
+      // Clear input
+      userInput.value = '';
+
+      // Fake bot response for demo
+      let botReply = '';
+      if (userText.toLowerCase().includes('schedule')) {
+        botReply = 'Today’s schedule: 9 AM - Math, 11 AM - Physics, 2 PM - Library';
+      } else if (userText.toLowerCase().includes('library')) {
+        botReply = 'Library Timings: 8 AM to 8 PM. Location: Main Building 2nd Floor.';
+      } else if (userText.toLowerCase().includes('dining')) {
+        botReply = 'Dining Hall open 7 AM - 10 PM. Today’s menu: South Indian Breakfast, Veg/Non-Veg Lunch.';
+      } else {
+        botReply = 'I’m still learning. Please ask about schedule, library, or dining.';
+      }
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'bot-msg';
+      botMsg.textContent = 'Assistant: ' + botReply;
+      chatMessages.appendChild(botMsg);
+
+      // Auto scroll to bottom
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
